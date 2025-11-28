@@ -1,0 +1,21 @@
+services:
+  golang:
+    container_name: ${GO_CONTAINER:-vpnpannel-go}
+    image: ${DOCKER_REGISTRY:-docker.arvancloud.ir/}golang:${GOLANG_VERSION:-1.24}
+    environment:
+      TZ: ${TZ:-Asia/Tehran}
+    volumes:
+      - ./:/app
+      - go-modules:/go/pkg/mod
+    ports:
+      - "8080:1010"
+    env_file: .env
+    working_dir: /app
+    entrypoint: /app/docker/app/entrypoint.sh
+
+volumes:
+  dbdata:
+  go-modules:
+
+
+
