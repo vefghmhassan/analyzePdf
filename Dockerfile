@@ -10,8 +10,8 @@ FROM gcr.io/distroless/base-debian12
 WORKDIR /srv
 COPY --from=builder /app/vpnpannel /srv/vpnpannel
 COPY --from=builder /app/web /srv/web
-ENV APP_PORT=8080
-EXPOSE 8080
+ENV APP_PORT=9090
+EXPOSE 9090
 USER 65532:65532
 ENTRYPOINT ["/srv/vpnpannel"]
 
